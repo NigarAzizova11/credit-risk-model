@@ -1,0 +1,21 @@
+{
+  "cv": {
+    "logreg": {
+      "cv_auc_mean": 0.7636,
+      "cv_auc_std": 0.0564
+    },
+    "random_forest": {
+      "cv_auc_mean": 0.7915,
+      "cv_auc_std": 0.0425
+    },
+    "xgboost": {
+      "cv_auc_mean": 0.7919,
+      "cv_auc_std": 0.0387
+    }
+  },
+  "best_model": "xgboost",
+  "test_roc_auc": 0.8057,
+  "threshold": 0.26,
+  "test_cost_at_threshold": 101,
+  "test_cost_at_0.5": 116
+}
