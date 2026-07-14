@@ -13,6 +13,7 @@ Run from the repo root:
 """
 
 import json
+import os
 
 import joblib
 import matplotlib
@@ -57,6 +58,10 @@ def pick_threshold(y_true, proba):
 
 
 def main():
+    # fresh clones don't have these (models/ is gitignored)
+    os.makedirs("models", exist_ok=True)
+    os.makedirs("reports/figures", exist_ok=True)
+
     df = load_data()
     numeric, categorical = get_feature_types(df)
     X, y = df.drop(columns="target"), df["target"]
