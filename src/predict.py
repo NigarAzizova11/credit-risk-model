@@ -3,30 +3,33 @@
 Usage:
     python src/predict.py path/to/applications.csv
 
-The input csv needs the same columns as the training data (minus the target).
-Prints default probability and the accept/review decision per row.
+The input csv can use either the original UCI column names or the short
+ones from data_prep. Prints default probability and decision per row.
 """
 
+import json
 import sys
 
 import joblib
 import pandas as pd
 
-THRESHOLD = 0.5  # overwritten below if metrics.json exists
+from data_prep import prepare
+
+DEFAULT_THRESHOLD = 0.5
 
 
 def main(path):
     pipe = joblib.load("models/model.joblib")
 
-    threshold = THRESHOLD
+    threshold = DEFAULT_THRESHOLD
     try:
-        import json
         with open("reports/metrics.json") as f:
             threshold = json.load(f)["threshold"]
     except FileNotFoundError:
         pass
 
-    df = pd.read_csv(path)
+    df = prepare(pd.read_csv(path))
+    df = df.drop(columns="target", errors="ignore")
     proba = pipe.predict_proba(df)[:, 1]
 
     out = pd.DataFrame({

@@ -35,18 +35,24 @@ NUMERIC = ["duration_months", "credit_amount", "installment_rate",
            "residence_since", "age", "existing_credits", "num_dependents"]
 
 
-def load_data(path="data/germancredit.csv"):
-    df = pd.read_csv(path)
+def prepare(df):
+    """Renaming + label cleanup. Works with or without the target column,
+    so predict.py can reuse it for new applications."""
     df = df.rename(columns=RENAME)
 
-    # target: bad = 1, because "bad credit" is the event we want to catch
-    df["target"] = (df["target"] == "bad").astype(int)
+    if "target" in df.columns:
+        # bad = 1, because "bad credit" is the event we want to catch
+        df["target"] = (df["target"] == "bad").astype(int)
 
     # the text labels have some noise like leading "... <" from the codebook
     for col in df.select_dtypes("object").columns:
         df[col] = df[col].str.strip().str.replace("... ", "", regex=False)
 
     return df
+
+
+def load_data(path="data/germancredit.csv"):
+    return prepare(pd.read_csv(path))
 
 
 def get_feature_types(df):
